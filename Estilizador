@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilizador de Ropa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin-top: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+        }
+        
+        .description {
+            text-align: center;
+            color: #636e72;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .app-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .image-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .controls-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 400px;
+            border: 2px dashed #b2bec3;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            display: none;
+        }
+        
+        .upload-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-btn:hover {
+            background-color: #5649c9;
+        }
+        
+        .style-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .style-option {
+            border: 2px solid #dfe6e9;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .style-option:hover {
+            transform: translateY(-5px);
+            border-color: #6c5ce7;
+        }
+        
+        .style-option.active {
+            border-color: #6c5ce7;
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.2);
+        }
+        
+        .style-option img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover;
+        }
+        
+        .style-name {
+            padding: 10px;
+            text-align: center;
+            font-weight: 500;
+            color: #2d3436;
+        }
+        
+        .slider-container {
+            margin-bottom: 20px;
+        }
+        
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+        
+        .slider-label span {
+            color: #2d3436;
+            font-weight: 500;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #dfe6e9;
+            outline: none;
+            border-radius: 5px;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #6c5ce7;
+            cursor: pointer;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn {
+            background-color: #00b894;
+            color: white;
+        }
+        
+        .apply-btn:hover {
+            background-color: #00a382;
+        }
+        
+        .reset-btn {
+            background-color: #dfe6e9;
+            color: #2d3436;
+        }
+        
+        .reset-btn:hover {
+            background-color: #b2bec3;
+        }
+        
+        .download-btn {
+            background-color: #6c5ce7;
+            color: white;
+        }
+        
+        .download-btn:hover {
+            background-color: #5649c9;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #636e72;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .app-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Estilizador de Ropa</h1>
+    <p class="description">Carga una prenda de vestir y aplica diferentes estilos visuales</p>
+    
+    <div class="container">
+        <div class="app-container">
+            <div class="image-section">
+                <div class="image-container" id="imageContainer">
+                    <img id="previewImage" src="" alt="Prenda de vestir">
+                    <span id="placeholderText">Imagen de la prenda</span>
+                </div>
+                <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                <button class="upload-btn" id="uploadBtn">Seleccionar imagen</button>
+            </div>
+            
+            <div class="controls-section">
+                <h2>Estilos disponibles</h2>
+                <div class="style-options">
+                    <div class="style-option active" data-style="original">
+                        <div class="style-name">Original</div>
+                    </div>
+                    <div class="style-option" data-style="vintage">
+                        <div class="style-name">Vintage</div>
+                    </div>
+                    <div class="style-option" data-style="modern">
+                        <div class="style-name">Moderno</div>
+                    </div>
+                    <div class="style-option" data-style="elegant">
+                        <div class="style-name">Elegante</div>
+                    </div>
+                    <div class="style-option" data-style="sporty">
+                        <div class="style-name">Deportivo</div>
+                    </div>
+                    <div class="style-option" data-style="bohemian">
+                        <div class="style-name">Bohemio</div>
+                    </div>
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Intensidad del estilo</span>
+                        <span id="intensityValue">50%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="slider" id="intensitySlider">
+                </div>
+                
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Brillo</span>
+                        <span id="brightnessValue">50%</span>
+                    </div>
+                    <input type="range" min="0" max="100" value="50" class="slider" id="brightnessSlider">
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn apply-btn" id="applyBtn">Aplicar cambios</button>
+                    <button class="action-btn reset-btn" id="resetBtn">Restablecer</button>
+                    <button class="action-btn download-btn" id="downloadBtn">Descargar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2023 Estilizador de Ropa - Todos los derechos reservados</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageUpload = document.getElementById('imageUpload');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const previewImage = document.getElementById('previewImage');
+            const imageContainer = document.getElementById('imageContainer');
+            const placeholderText = document.getElementById('placeholderText');
+            const styleOptions = document.querySelectorAll('.style-option');
+            const intensitySlider = document.getElementById('intensitySlider');
+            const intensityValue = document.getElementById('intensityValue');
+            const brightnessSlider = document.getElementById('brightnessSlider');
+            const brightnessValue = document.getElementById('brightnessValue');
+            const applyBtn = document.getElementById('applyBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            let currentStyle = 'original';
+            let originalImageData = null;
+            
+            // Event listeners
+            uploadBtn.addEventListener('click', () => imageUpload.click());
+            
+            imageUpload.addEventListener('change', function(e) {
+                if (e.target.files && e.target.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        previewImage.src = e.target.result;
+                        previewImage.style.display = 'block';
+                        placeholderText.style.display = 'none';
+                        
+                        // Guardar la imagen original para restablecer
+                        const img = new Image();
+                        img.onload = function() {
+                            const canvas = document.createElement('canvas');
+                            const ctx = canvas.getContext('2d');
+                            canvas.width = img.width;
+                            canvas.height = img.height;
+                            ctx.drawImage(img, 0, 0);
+                            originalImageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        };
+                        img.src = e.target.result;
+                    };
+                    
+                    reader.readAsDataURL(e.target.files[0]);
+                }
+            });
+            
+            styleOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    styleOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    currentStyle = this.getAttribute('data-style');
+                });
+            });
+            
+            intensitySlider.addEventListener('input', function() {
+                intensityValue.textContent = `${this.value}%`;
+            });
+            
+            brightnessSlider.addEventListener('input', function() {
+                brightnessValue.textContent = `${this.value}%`;
+            });
+            
+            applyBtn.addEventListener('click', applyStyle);
+            resetBtn.addEventListener('click', resetImage);
+            downloadBtn.addEventListener('click', downloadImage);
+            
+            // Funciones de aplicación de estilos
+            function applyStyle() {
+                if (!previewImage.src) {
+                    alert('Por favor, selecciona una imagen primero.');
+                    return;
+                }
+                
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                
+                img.onload = function() {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    let imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    let data = imageData.data;
+                    
+                    // Aplicar filtros según el estilo seleccionado
+                    const intensity = intensitySlider.value / 100;
+                    const brightness = (brightnessSlider.value - 50) / 50;
+                    
+                    switch(currentStyle) {
+                        case 'vintage':
+                            applyVintageFilter(data, intensity, brightness);
+                            break;
+                        case 'modern':
+                            applyModernFilter(data, intensity, brightness);
+                            break;
+                        case 'elegant':
+                            applyElegantFilter(data, intensity, brightness);
+                            break;
+                        case 'sporty':
+                            applySportyFilter(data, intensity, brightness);
+                            break;
+                        case 'bohemian':
+                            applyBohemianFilter(data, intensity, brightness);
+                            break;
+                        default:
+                            // Original - no aplicar filtro
+                            break;
+                    }
+                    
+                    ctx.putImageData(imageData, 0, 0);
+                    previewImage.src = canvas.toDataURL('image/png');
+                };
+                
+                img.src = previewImage.src;
+            }
+            
+            function applyVintageFilter(data, intensity, brightness) {
+                for (let i = 0; i < data.length; i += 4) {
+                    // Sepia effect
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    
+                    data[i] = Math.min(255, (r * 0.393 + g * 0.769 + b * 0.189) * (1 + intensity * 0.5));
+                    data[i + 1] = Math.min(255, (r * 0.349 + g * 0.686 + b * 0.168) * (1 + intensity * 0.3));
+                    data[i + 2] = Math.min(255, (r * 0.272 + g * 0.534 + b * 0.131) * (1 + intensity * 0.1));
+                    
+                    // Adjust brightness
+                    data[i] += 50 * brightness * intensity;
+                    data[i + 1] += 30 * brightness * intensity;
+                    data[i + 2] += 10 * brightness * intensity;
+                }
+            }
+            
+            function applyModernFilter(data, intensity, brightness) {
+                for (let i = 0; i < data.length; i += 4) {
+                    // Increase contrast and saturation
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    
+                    // Contrast
+                    data[i] = constrain(r * (1 + intensity * 0.5));
+                    data[i + 1] = constrain(g * (1 + intensity * 0.5));
+                    data[i + 2] = constrain(b * (1 + intensity * 0.5));
+                    
+                    // Brightness adjustment
+                    data[i] += 30 * brightness * intensity;
+                    data[i + 1] += 30 * brightness * intensity;
+                    data[i + 2] += 30 * brightness * intensity;
+                }
+            }
+            
+            function applyElegantFilter(data, intensity, brightness) {
+                for (let i = 0; i < data.length; i += 4) {
+                    // Soft desaturation with blue tint
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    
+                    const gray = 0.3 * r + 0.59 * g + 0.11 * b;
+                    
+                    data[i] = constrain((gray * 0.8 + r * 0.2) * (1 + intensity * 0.3));
+                    data[i + 1] = constrain((gray * 0.8 + g * 0.2) * (1 + intensity * 0.3));
+                    data[i + 2] = constrain((gray * 0.6 + b * 0.4) * (1 + intensity * 0.5));
+                    
+                    // Brightness adjustment
+                    data[i] += 20 * brightness * intensity;
+                    data[i + 1] += 20 * brightness * intensity;
+                    data[i + 2] += 40 * brightness * intensity;
+                }
+            }
+            
+            function applySportyFilter(data, intensity, brightness) {
+                for (let i = 0; i < data.length; i += 4) {
+                    // High contrast and vibrant colors
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    
+                    data[i] = constrain(r * (1.2 + intensity * 0.3));
+                    data[i + 1] = constrain(g * (1.3 + intensity * 0.4));
+                    data[i + 2] = constrain(b * (1.1 + intensity * 0.2));
+                    
+                    // Brightness adjustment
+                    data[i] += 40 * brightness * intensity;
+                    data[i + 1] += 40 * brightness * intensity;
+                    data[i + 2] += 20 * brightness * intensity;
+                }
+            }
+            
+            function applyBohemianFilter(data, intensity, brightness) {
+                for (let i = 0; i < data.length; i += 4) {
+                    // Warm tones with increased saturation
+                    const r = data[i];
+                    const g = data[i + 1];
+                    const b = data[i + 2];
+                    
+                    data[i] = constrain(r * (1.4 + intensity * 0.4));
+                    data[i + 1] = constrain(g * (1.2 + intensity * 0.3));
+                    data[i + 2] = constrain(b * (1.0 + intensity * 0.1));
+                    
+                    // Add warm tint
+                    data[i] += 30 * intensity;
+                    data[i + 1] += 15 * intensity;
+                    
+                    // Brightness adjustment
+                    data[i] += 30 * brightness * intensity;
+                    data[i + 1] += 30 * brightness * intensity;
+                    data[i + 2] += 10 * brightness * intensity;
+                }
+            }
+            
+            function constrain(value) {
+                return Math.max(0, Math.min(255, value));
+            }
+            
+            function resetImage() {
+                if (originalImageData) {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    canvas.width = originalImageData.width;
+                    canvas.height = originalImageData.height;
+                    ctx.putImageData(originalImageData, 0, 0);
+                    previewImage.src = canvas.toDataURL('image/png');
+                }
+                
+                // Reset sliders
+                intensitySlider.value = 50;
+                intensityValue.textContent = '50%';
+                brightnessSlider.value = 50;
+                brightnessValue.textContent = '50%';
+                
+                // Reset style selection
+                styleOptions.forEach(opt => opt.classList.remove('active'));
+                document.querySelector('.style-option[data-style="original"]').classList.add('active');
+                currentStyle = 'original';
+            }
+            
+            function downloadImage() {
+                if (!previewImage.src) {
+                    alert('Por favor, selecciona una imagen primero.');
+                    return;
+                }
+                
+                const link = document.createElement('a');
+                link.download = 'prenda_estilizada.png';
+                link.href = previewImage.src;
+                link.click();
+            }
+        });
+    </script>
+</body>
+</html>
